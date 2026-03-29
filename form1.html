@@ -1,0 +1,839 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>استمارة تعارف على مدرب جديد</title>
+    <!-- <link rel="stylesheet" href="style.css" /> -->
+  </head>
+  <body>
+    <div class="container">
+      <!-- Header -->
+      <div class="header">
+        <div class="header-content">
+          <h1>استمارة تعارف على مدرب جديد لتحديد الدورة المناسبة</h1>
+        </div>
+        <div class="date-box">
+          <span>2026-03-28</span>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <form class="form">
+        <!-- Personal Information Section -->
+        <div class="section">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">الاسم :</label>
+              <input type="text" id="name" name="name" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="birthDate">تاريخ الميلاد :</label>
+              <input type="date" id="birthDate" name="birthDate" />
+            </div>
+          </div>
+
+          <!-- Gender and Nationality -->
+          <div class="form-row">
+            <div class="form-group gender-group">
+              <span class="label-span">الجنس</span>
+              <div class="gender-options">
+                <label
+                  ><input type="radio" name="gender" value="male" /> ذكر</label
+                >
+                <label
+                  ><input type="radio" name="gender" value="female" />
+                  أنثى</label
+                >
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="nationality">الجنسية :</label>
+              <input type="text" id="nationality" name="nationality" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="phone">رقم الجوال :</label>
+              <input type="tel" id="phone" name="phone" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email">البريد الإلكتروني :</label>
+              <input type="email" id="email" name="email" />
+            </div>
+          </div>
+
+          <!-- Address Section -->
+          <div class="form-row address-row">
+            <div class="address-title">عنوان</div>
+            <div class="address-fields">
+              <div class="address-field">
+                <label for="province">المحافظة</label>
+                <input type="text" id="province" name="province" />
+              </div>
+              <div class="address-field">
+                <label for="district">الحي</label>
+                <input type="text" id="district" name="district" />
+              </div>
+              <div class="address-field">
+                <label for="address">عنوان المنزل</label>
+                <input type="text" id="address" name="address" />
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="qualification">المؤهل الدراسي :</label>
+              <input type="text" id="qualification" name="qualification" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="specialization">التخصص الدراسي :</label>
+              <input type="text" id="specialization" name="specialization" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Employment Section -->
+        <div class="section">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="job">الوظيفة الأساسية :</label>
+              <input type="text" id="job" name="job" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group employer-group">
+              <div class="label-span">جهة العمل الأساسية</div>
+              <div class="employer-options">
+                <label
+                  ><input type="radio" name="employer" value="private" />
+                  خاص</label
+                >
+                <label
+                  ><input type="radio" name="employer" value="other" /> غير
+                  ذلك</label
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project Information Section -->
+        <div class="section">
+          <div class="section-title">
+            يتم استكمال البيانات التالية في حالة امتلاك مشروع خاص
+          </div>
+
+          <div class="form-row">
+            <div class="form-group project-question">
+              <span class="label-span">هل :</span>
+              <div class="project-options">
+                <label
+                  ><input type="radio" name="hasProject" value="yes" />
+                  نعم</label
+                >
+                <label
+                  ><input type="radio" name="hasProject" value="no" /> لا</label
+                >
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="projectName">اسم المشروع :</label>
+              <input type="text" id="projectName" name="projectName" />
+            </div>
+          </div>
+
+          <!-- Project Size -->
+          <div class="form-row">
+            <div class="form-group project-size-group">
+              <div class="label-span">حجم المشروع</div>
+              <table class="size-table">
+                <tbody>
+                  <tr>
+                    <td class="size-cell">
+                      <label class="size-label">
+                        <input type="radio" name="projectSize" value="large" />
+                        <span>كبير</span>
+                      </label>
+                      <div class="size-amount">أكثر من 500000 ريال</div>
+                    </td>
+                    <td class="size-cell">
+                      <label class="size-label">
+                        <input type="radio" name="projectSize" value="medium" />
+                        <span>متوسط</span>
+                      </label>
+                      <div class="size-amount">أقل من 500000 ريال</div>
+                    </td>
+                    <td class="size-cell">
+                      <label class="size-label">
+                        <input type="radio" name="projectSize" value="small" />
+                        <span>صغير</span>
+                      </label>
+                      <div class="size-amount">أقل من 100000 ريال</div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Project Nature -->
+          <div class="form-row">
+            <div class="form-group project-nature-group">
+              <div class="label-span">طبيعة المشروع</div>
+              <div class="nature-grid">
+                <label
+                  ><input type="checkbox" name="nature" value="domestic" />
+                  خدمي</label
+                >
+                <label
+                  ><input type="checkbox" name="nature" value="marketing" />
+                  تسويقي</label
+                >
+                <label
+                  ><input type="checkbox" name="nature" value="industrial" />
+                  صناعي</label
+                >
+                <label
+                  ><input type="checkbox" name="nature" value="commercial" />
+                  تجاري</label
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Project Details -->
+          <div class="form-row">
+            <div class="form-group project-details-group">
+              <div class="label-span">هل المشروع حاصل علي فرض</div>
+              <div class="details-options">
+                <label
+                  ><input type="radio" name="projectApproval" value="yes" />
+                  نعم</label
+                >
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="projectRequirement">قيمة الفرض :</label>
+              <input
+                type="text"
+                id="projectRequirement"
+                name="projectRequirement"
+              />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fundingSource">جهة الفرض :</label>
+              <input type="text" id="fundingSource" name="fundingSource" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Categories Section -->
+        <div class="section">
+          <div class="categories-title">المنتج</div>
+          <table class="categories-table">
+            <thead>
+              <tr>
+                <th>أخرى</th>
+                <th>دورات أساسية/موزون/مشاريع/أو موجه</th>
+                <th>ماجستير متخصصة/ماجستير سياحية/ماجستير إدارية</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><input type="checkbox" name="category" value="other" /></td>
+                <td>
+                  <input type="checkbox" name="category" value="courses" />
+                </td>
+                <td>
+                  <input type="checkbox" name="category" value="master" />
+                </td>
+              </tr>
+              <tr class="subcategory-row">
+                <td colspan="3">
+                  <div class="subcategories">
+                    <label
+                      ><input
+                        type="checkbox"
+                        name="subcategory"
+                        value="practical"
+                      />
+                      عملاني</label
+                    >
+                    <label
+                      ><input
+                        type="checkbox"
+                        name="subcategory"
+                        value="academic"
+                      />
+                      دراسي</label
+                    >
+                    <label
+                      ><input
+                        type="checkbox"
+                        name="subcategory"
+                        value="administrative"
+                      />
+                      إداراي</label
+                    >
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Employees Section -->
+        <div class="section">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="employees">عدد الموظفين والعمال :</label>
+              <input type="text" id="employees" name="employees" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="relocationLevel">ما هي تطلعات الموظفين</label>
+              <input type="text" id="relocationLevel" name="relocationLevel" />
+            </div>
+          </div>
+
+          <!-- Development Areas Table -->
+          <div class="form-row">
+            <div class="development-table">
+              <table>
+                <thead>
+                  <tr>
+                    <th>نوع التحديثات التي تريد تطويرها للموظفين لديك</th>
+                    <th>إدارة الإنتاج للتسليق</th>
+                    <th>التوظيف والتدريب</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <input type="checkbox" name="develop" value="updates" />
+                    </td>
+                    <td>
+                      <input
+                        type="checkbox"
+                        name="develop"
+                        value="production"
+                      />
+                    </td>
+                    <td>
+                      <input
+                        type="checkbox"
+                        name="develop"
+                        value="recruitment"
+                      />
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="form-actions">
+          <button type="submit" class="submit-btn">حفظ البيانات</button>
+          <button type="reset" class="reset-btn">مسح البيانات</button>
+        </div>
+      </form>
+    </div>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Arial", "Segoe UI", sans-serif;
+        background-color: #f5f5f5;
+        color: #333;
+      }
+
+      .container {
+        max-width: 900px;
+        margin: 20px auto;
+        background-color: white;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      /* Header Section */
+      .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border: 3px solid #000;
+        padding: 0;
+        background-color: #f9f9f9;
+      }
+
+      .header-content {
+        flex: 1;
+        padding: 15px;
+        border-right: 3px solid #000;
+      }
+
+      .header-content h1 {
+        font-size: 18px;
+        font-weight: bold;
+        color: #2c3e50;
+        text-align: center;
+      }
+
+      .date-box {
+        padding: 15px 20px;
+        min-width: 120px;
+        text-align: center;
+        font-weight: bold;
+        color: #27ae60;
+        font-size: 16px;
+      }
+
+      /* Form Section */
+      .form {
+        padding: 0;
+      }
+
+      .section {
+        border: 2px solid #000;
+        margin-top: 0;
+        padding: 15px;
+      }
+
+      .section:first-of-type {
+        margin-top: 0;
+      }
+
+      .section-title {
+        background-color: #f0f0f0;
+        border: 2px solid #000;
+        padding: 10px 15px;
+        margin: -15px -15px 15px -15px;
+        font-weight: bold;
+        font-size: 14px;
+      }
+
+      .categories-title {
+        background-color: #fff3cd;
+        border: 2px solid #000;
+        padding: 10px 15px;
+        font-weight: bold;
+        font-size: 14px;
+      }
+
+      /* Form Rows */
+      .form-row {
+        display: flex;
+        gap: 20px;
+        margin-bottom: 15px;
+        flex-wrap: wrap;
+        border-bottom: 1px solid #ddd;
+        padding-bottom: 12px;
+      }
+
+      .form-row:last-child {
+        margin-bottom: 0;
+        border-bottom: none;
+        padding-bottom: 0;
+      }
+
+      /* Form Groups */
+      .form-group {
+        flex: 1;
+        min-width: 200px;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: bold;
+        font-size: 13px;
+      }
+
+      .form-group input[type="text"],
+      .form-group input[type="email"],
+      .form-group input[type="tel"],
+      .form-group input[type="date"],
+      .form-group input[type="number"] {
+        width: 100%;
+        padding: 8px;
+        border: 1px solid #999;
+        border-radius: 3px;
+        font-size: 13px;
+      }
+
+      .form-group input[type="text"]:focus,
+      .form-group input[type="email"]:focus,
+      .form-group input[type="tel"]:focus,
+      .form-group input[type="date"]:focus,
+      .form-group input[type="number"]:focus {
+        outline: none;
+        border-color: #3498db;
+        background-color: #f0f8ff;
+      }
+
+      /* Label Span for radio/checkbox groups */
+      .label-span {
+        display: block;
+        font-weight: bold;
+        font-size: 13px;
+        margin-bottom: 8px;
+      }
+
+      /* Gender Options */
+      .gender-group,
+      .employer-group,
+      .project-question {
+        min-width: 100%;
+      }
+
+      .gender-options,
+      .employer-options,
+      .project-options,
+      .details-options {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+
+      .gender-options label,
+      .employer-options label,
+      .project-options label,
+      .details-options label {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        font-weight: normal;
+        cursor: pointer;
+      }
+
+      .gender-options input[type="radio"],
+      .employer-options input[type="radio"],
+      .project-options input[type="radio"],
+      .details-options input[type="radio"],
+      .gender-options input[type="checkbox"],
+      .employer-options input[type="checkbox"],
+      .project-options input[type="checkbox"] {
+        cursor: pointer;
+        width: 16px;
+        height: 16px;
+      }
+
+      /* Address Section */
+      .address-row {
+        flex-direction: column;
+      }
+
+      .address-title {
+        display: block;
+        font-weight: bold;
+        font-size: 13px;
+        margin-bottom: 10px;
+        width: 100%;
+        border-bottom: 1px solid #999;
+        padding-bottom: 5px;
+      }
+
+      .address-fields {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+        width: 100%;
+      }
+
+      .address-field {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .address-field label {
+        font-weight: bold;
+        font-size: 12px;
+        margin-bottom: 5px;
+      }
+
+      .address-field input {
+        padding: 8px;
+        border: 1px solid #999;
+        border-radius: 3px;
+        font-size: 13px;
+      }
+
+      /* Project Size Table */
+      .project-size-group {
+        min-width: 100%;
+      }
+
+      .size-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+      }
+
+      .size-table tbody tr {
+        display: flex;
+        gap: 10px;
+        flex-direction: row-reverse;
+      }
+
+      .size-cell {
+        flex: 1;
+        border: 1px solid #999;
+        padding: 10px;
+        text-align: center;
+      }
+
+      .size-label {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        margin-bottom: 5px;
+        cursor: pointer;
+        font-weight: bold;
+      }
+
+      .size-amount {
+        font-size: 12px;
+        color: #666;
+        margin-top: 5px;
+      }
+
+      /* Project Nature Grid */
+      .project-nature-group,
+      .project-details-group {
+        min-width: 100%;
+      }
+
+      .nature-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        gap: 15px;
+        margin-top: 10px;
+      }
+
+      .nature-grid label {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        cursor: pointer;
+        font-weight: normal;
+      }
+
+      .nature-grid input[type="checkbox"] {
+        width: 16px;
+        height: 16px;
+        cursor: pointer;
+      }
+
+      /* Categories Table */
+      .categories-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+        background-color: #fef9e7;
+      }
+
+      .categories-table thead {
+        background-color: #fef9e7;
+      }
+
+      .categories-table th {
+        border: 2px solid #999;
+        padding: 10px;
+        text-align: center;
+        font-weight: bold;
+        font-size: 12px;
+      }
+
+      .categories-table td {
+        border: 2px solid #999;
+        padding: 15px;
+        text-align: center;
+      }
+
+      .categories-table input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        cursor: pointer;
+      }
+
+      .subcategory-row td {
+        padding: 10px;
+        background-color: #fef9e7;
+      }
+
+      .subcategories {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .subcategories label {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        cursor: pointer;
+        font-weight: normal;
+      }
+
+      .subcategories input[type="checkbox"] {
+        width: 16px;
+        height: 16px;
+        cursor: pointer;
+      }
+
+      /* Development Table */
+      .development-table {
+        width: 100%;
+        margin-top: 10px;
+      }
+
+      .development-table table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      .development-table th {
+        border: 2px solid #999;
+        padding: 10px;
+        background-color: #f0f0f0;
+        font-weight: bold;
+        font-size: 12px;
+        text-align: center;
+      }
+
+      .development-table td {
+        border: 2px solid #999;
+        padding: 15px;
+        text-align: center;
+      }
+
+      .development-table input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        cursor: pointer;
+      }
+
+      /* Form Actions */
+      .form-actions {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        padding: 20px 15px;
+        border-top: 2px solid #000;
+        margin-top: 10px;
+      }
+
+      .submit-btn,
+      .reset-btn {
+        padding: 10px 30px;
+        font-size: 14px;
+        font-weight: bold;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+      }
+
+      .submit-btn {
+        background-color: #27ae60;
+        color: white;
+      }
+
+      .submit-btn:hover {
+        background-color: #229954;
+      }
+
+      .reset-btn {
+        background-color: #e74c3c;
+        color: white;
+      }
+
+      .reset-btn:hover {
+        background-color: #c0392b;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        .container {
+          margin: 10px;
+        }
+
+        .header {
+          flex-direction: column;
+        }
+
+        .header-content {
+          border-right: none;
+          border-bottom: 3px solid #000;
+          width: 100%;
+        }
+
+        .form-row {
+          flex-direction: column;
+        }
+
+        .form-group {
+          min-width: 100%;
+        }
+
+        .size-table tbody tr {
+          flex-direction: column;
+        }
+
+        .gender-options,
+        .employer-options,
+        .project-options,
+        .details-options {
+          flex-direction: column;
+        }
+
+        .nature-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .categories-table th {
+          font-size: 11px;
+          padding: 8px;
+        }
+
+        .address-fields {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </body>
+</html>

@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>استمارة تعارف على متدرب جديد لتحديد الدورة المناسبة</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green-dark:   #1b5e20;
+    --green:        #2e7d32;
+    --green-mid:    #388e3c;
+    --green-light:  #c8e6c9;
+    --green-pale:   #f1f8f1;
+    --gold:         #b8860b;
+    --gold-light:   #fff8dc;
+    --gold-border:  #d4a017;
+    --yellow-row:   #fffde7;
+    --yellow-head:  #fff9c4;
+    --border:       #b0bfb0;
+    --border-dark:  #5a7a5a;
+    --text:         #1a2e1a;
+    --text-mid:     #3a5a3a;
+    --text-light:   #6a8a6a;
+    --white:        #ffffff;
+    --bg:           #f4f7f4;
+    --red:          #c62828;
+  }
+
+  body {
+    font-family: 'Cairo', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding: 30px 20px;
+    min-height: 100vh;
+  }
+
+  .page-wrapper {
+    max-width: 920px;
+    margin: 0 auto;
+    background: var(--white);
+    border: 2.5px solid var(--green-dark);
+    box-shadow: 0 4px 32px rgba(30,80,30,0.13);
+  }
+
+  /* ── TOP BAR ── */
+  .top-bar {
+    background: var(--green-dark);
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 8px 16px;
+  }
+
+  .date-badge {
+    background: var(--white);
+    color: var(--green-dark);
+    font-weight: 900;
+    font-size: 13.5px;
+    padding: 3px 14px;
+    border-radius: 2px;
+    letter-spacing: 1px;
+  }
+
+  /* ── LOGO STRIP ── */
+  .logo-strip {
+    height: 80px;
+    background: linear-gradient(135deg, #e8f5e9 0%, #f9fbe7 100%);
+    border-bottom: 2px solid var(--green-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .logo-strip span {
+    font-size: 12px;
+    color: var(--text-light);
+    letter-spacing: 2px;
+  }
+
+  /* ── TITLE ── */
+  .form-title {
+    background: linear-gradient(90deg, var(--green-light) 0%, #e8f5e9 100%);
+    border-bottom: 2.5px solid var(--green-dark);
+    text-align: center;
+    padding: 13px 20px;
+  }
+
+  .form-title h1 {
+    color: var(--green-dark);
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: 0.3px;
+  }
+
+  /* ── MAIN TABLE ── */
+  .form-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .form-table td {
+    border: 1px solid var(--border);
+    padding: 7px 11px;
+    font-size: 13.5px;
+    vertical-align: middle;
+  }
+
+  .label-cell {
+    background: var(--green-pale);
+    font-weight: 700;
+    color: var(--green-dark);
+    white-space: nowrap;
+    text-align: right;
+    border-color: var(--border-dark);
+  }
+
+  .input-cell {
+    background: var(--white);
+  }
+
+  .input-line {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1.5px solid var(--green-mid);
+    color: var(--text);
+    font-family: 'Cairo', sans-serif;
+    font-size: 13px;
+    padding: 2px 4px;
+    outline: none;
+    text-align: right;
+    transition: border-color .2s;
+  }
+
+  .input-line:focus {
+    border-bottom-color: var(--green-dark);
+    background: var(--green-pale);
+  }
+
+  /* ── SECTION HEADER ── */
+  .section-header td {
+    background: var(--green-dark);
+    color: var(--white);
+    font-weight: 900;
+    font-size: 14px;
+    text-align: center;
+    padding: 9px;
+    border-color: var(--green-dark);
+    letter-spacing: 0.3px;
+  }
+
+  /* ── SUB HEADER (lighter green) ── */
+  .sub-header td {
+    background: var(--green-mid);
+    color: var(--white);
+    font-weight: 700;
+    font-size: 13px;
+    text-align: center;
+    padding: 7px;
+    border-color: var(--green-mid);
+  }
+
+  /* ── RADIO / CHECKBOX ── */
+  .radio-group, .size-group, .challenge-group {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: wrap;
+  }
+
+  .radio-label, .check-label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+    font-size: 13px;
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .radio-label input[type="radio"],
+  .check-label input[type="checkbox"] {
+    accent-color: var(--green-dark);
+    width: 15px;
+    height: 15px;
+    cursor: pointer;
+  }
+
+  /* ── YELLOW PRODUCT TABLE ── */
+  .yellow-head td {
+    background: var(--yellow-head);
+    color: var(--gold);
+    font-weight: 900;
+    text-align: center;
+    border-color: var(--gold-border);
+    font-size: 13px;
+    padding: 8px 6px;
+  }
+
+  .yellow-row td {
+    background: var(--yellow-row);
+    color: #5a4400;
+    font-weight: 700;
+    text-align: center;
+    border-color: #e8d080;
+    font-size: 13px;
+  }
+
+  .yellow-input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1.5px solid var(--gold-border);
+    color: #4a3800;
+    font-family: 'Cairo', sans-serif;
+    font-size: 13px;
+    padding: 2px 4px;
+    outline: none;
+    text-align: center;
+    transition: border-color .2s;
+  }
+
+  .yellow-input:focus {
+    border-bottom-color: var(--gold);
+    background: rgba(180,140,0,0.05);
+  }
+
+  /* ── RED NOTE ── */
+  .red-note {
+    color: var(--red);
+    font-weight: 900;
+    font-size: 13px;
+  }
+
+  /* ── DIVIDER LABEL ── */
+  .divider-label {
+    background: #e8f5e9;
+    font-weight: 700;
+    color: var(--green-mid);
+    font-size: 12px;
+    text-align: center;
+    padding: 4px;
+    border-color: var(--border);
+    font-style: italic;
+  }
+
+  /* ── PRINT ── */
+  @media print {
+    body { background: white; padding: 0; }
+    .page-wrapper { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-wrapper">
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <div class="date-badge">2026-03-28</div>
+  </div>
+
+  <!-- LOGO STRIP -->
+  <div class="logo-strip">
+    <span>[ شعار الجهة ]</span>
+  </div>
+
+  <!-- TITLE -->
+  <div class="form-title">
+    <h1>استمارة تعارف على متدرب جديد لتحديد الدورة المناسبة</h1>
+  </div>
+
+  <!-- FORM TABLE -->
+  <table class="form-table">
+
+    <!-- الاسم -->
+    <tr>
+      <td class="label-cell" style="width:160px;">: الاسم</td>
+      <td class="input-cell" colspan="3">
+        <input class="input-line" type="text" name="name" placeholder="م ـ ـ ـ ـ ـ ـ ـ ـ ـ ـ ـ ـ ـ ـ ـ ـ ـ ـ ـ ـ ـ ـ ـ ـ ـ ـ ـ ـ ـ ـ ـ ـ ـ ـ ـ ـ ـ ـ ـ ـ ـ ـ ـ ـ ـ ـ ـ ـ">
+      </td>
+    </tr>
+
+    <!-- تاريخ الميلاد -->
+    <tr>
+      <td class="label-cell">: تاريخ الميلاد</td>
+      <td class="input-cell" colspan="3">
+        <input class="input-line" type="date" name="dob" style="max-width:220px;">
+      </td>
+    </tr>
+
+    <!-- الجنس -->
+    <tr>
+      <td class="label-cell">: جنس</td>
+      <td class="input-cell" colspan="3">
+        <div class="radio-group">
+          <label class="radio-label"><input type="radio" name="gender" value="female"> أنثى</label>
+          <label class="radio-label"><input type="radio" name="gender" value="male"> ذكر</label>
+        </div>
+      </td>
+    </tr>
+
+    <!-- الجنسية -->
+    <tr>
+      <td class="label-cell">: الجنسية</td>
+      <td class="input-cell" colspan="3">
+        <input class="input-line" type="text" name="nationality" placeholder="الـ ـ ـ ـ ـ ـ ـ ـ جنسية">
+      </td>
+    </tr>
+
+    <!-- رقم الجوال -->
+    <tr>
+      <td class="label-cell">: رقم الجوال</td>
+      <td class="input-cell" colspan="3">
+        <input class="input-line" type="tel" name="phone" placeholder="رقـم الـجـوال">
+      </td>
+    </tr>
+
+    <!-- البريد الإلكتروني -->
+    <tr>
+      <td class="label-cell">: البريد الإلكتروني</td>
+      <td class="input-cell" colspan="3">
+        <input class="input-line" type="email" name="email">
+      </td>
+    </tr>
+
+    <!-- العنوان -->
+    <tr>
+      <td class="label-cell">: عنوان المنزل</td>
+      <td class="input-cell">
+        <span style="font-weight:700; color:var(--green-dark); margin-left:6px;">المدينة</span>
+        <input class="input-line" type="text" name="city" style="width:70%;">
+      </td>
+      <td class="input-cell" colspan="2">
+        <span style="font-weight:700; color:var(--green-dark); margin-left:6px;">الحي</span>
+        <input class="input-line" type="text" name="district" style="width:70%;">
+      </td>
+    </tr>
+
+    <!-- المؤهل الدراسي -->
+    <tr>
+      <td class="label-cell">: المؤهل الدراسي</td>
+      <td class="input-cell" colspan="3">
+        <input class="input-line" type="text" name="qualification">
+      </td>
+    </tr>
+
+    <!-- التخصص الدراسي -->
+    <tr>
+      <td class="label-cell">: التخصص الدراسي</td>
+      <td class="input-cell" colspan="3">
+        <input class="input-line" type="text" name="specialization">
+      </td>
+    </tr>
+
+    <!-- الوظيفة الأساسية -->
+    <tr>
+      <td class="label-cell">: الوظيفة الأساسية</td>
+      <td class="input-cell" colspan="3">
+        <input class="input-line" type="text" name="job_title">
+      </td>
+    </tr>
+
+    <!-- جهة العمل -->
+    <tr>
+      <td class="label-cell">: جهة العمل الأساسية</td>
+      <td class="input-cell" colspan="3">
+        <div class="radio-group">
+          <label class="radio-label"><input type="radio" name="employer_type" value="private"> خاص</label>
+          <label class="radio-label"><input type="radio" name="employer_type" value="other"> لدى الغير</label>
+        </div>
+      </td>
+    </tr>
+
+    <!-- SECTION HEADER -->
+    <tr class="section-header">
+      <td colspan="4">يتم لاستكمال البيانات التالية في حالة امتلاك مشروع خاص</td>
+    </tr>
+
+    <!-- هل لديك مشروع -->
+    <tr>
+      <td class="label-cell">: هل لديك مشروع</td>
+      <td class="input-cell" colspan="3">
+        <div class="radio-group">
+          <label class="radio-label"><input type="radio" name="has_project" value="yes"> نعم</label>
+          <label class="radio-label"><input type="radio" name="has_project" value="no"> لا</label>
+        </div>
+      </td>
+    </tr>
+
+    <!-- اسم المشروع -->
+    <tr>
+      <td class="label-cell">: اسم مشروعك</td>
+      <td class="input-cell" colspan="3">
+        <input class="input-line" type="text" name="project_name">
+      </td>
+    </tr>
+
+    <!-- موقع المشروع -->
+    <tr>
+      <td class="input-cell">
+        <span style="font-weight:700; color:var(--green-dark); margin-left:6px;">المدينة</span>
+        <input class="input-line" type="text" name="project_city" style="width:65%;">
+      </td>
+      <td class="input-cell" colspan="3">
+        <span style="font-weight:700; color:var(--green-dark); margin-left:6px;">الحي</span>
+        <input class="input-line" type="text" name="project_district" style="width:65%;">
+      </td>
+    </tr>
+
+    <!-- حجم المشروع -->
+    <tr>
+      <td class="label-cell">: حجم المشروع</td>
+      <td class="input-cell" colspan="3">
+        <div class="size-group">
+          <label class="radio-label"><input type="radio" name="project_size" value="small"> صغير</label>
+          <label class="radio-label"><input type="radio" name="project_size" value="medium"> متوسط</label>
+          <label class="radio-label"><input type="radio" name="project_size" value="large"> كبير</label>
+        </div>
+      </td>
+    </tr>
+
+    <!-- رأس المال -->
+    <tr>
+      <td class="label-cell" style="color:var(--text-light); font-size:12px;"></td>
+      <td class="input-cell" colspan="3">
+        <div class="size-group">
+          <label class="radio-label"><input type="radio" name="capital" value="less100k"> أقل من 100,000 ريال</label>
+          <label class="radio-label"><input type="radio" name="capital" value="less500k"> أقل من 500,000 ريال</label>
+          <label class="radio-label"><input type="radio" name="capital" value="more500k"> أكثر من 500,000 ريال</label>
+        </div>
+      </td>
+    </tr>
+
+    <!-- طبيعة المشروع -->
+    <tr>
+      <td class="label-cell">: طبيعة المشروع</td>
+      <td class="input-cell" colspan="3">
+        <div class="radio-group">
+          <label class="radio-label"><input type="radio" name="project_type" value="service"> خدمي</label>
+          <label class="radio-label"><input type="radio" name="project_type" value="marketing"> تسويقي</label>
+          <label class="radio-label"><input type="radio" name="project_type" value="industrial"> صناعي</label>
+          <label class="radio-label"><input type="radio" name="project_type" value="commercial"> تجاري</label>
+        </div>
+      </td>
+    </tr>
+
+    <!-- أمثلة -->
+    <tr>
+      <td class="divider-label" colspan="2">مثال : محل / مكتب</td>
+      <td class="divider-label" colspan="2">مثال : معمل / مطبعة / مشغل</td>
+    </tr>
+
+    <!-- قرض -->
+    <tr>
+      <td class="label-cell">: هل المشروع حاصل على قرض</td>
+      <td class="input-cell" colspan="3">
+        <div class="radio-group">
+          <label class="radio-label"><input type="radio" name="has_loan" value="yes"> نعم</label>
+          <label class="radio-label"><input type="radio" name="has_loan" value="no"> لا</label>
+        </div>
+      </td>
+    </tr>
+
+    <!-- قيمة القرض -->
+    <tr>
+      <td class="label-cell">: قيمة القرض</td>
+      <td class="input-cell" colspan="3">
+        <input class="input-line" type="text" name="loan_value" placeholder="قـيـمـة الـ ـ ـ ـ ـ ـ ـ ـ ـ ـ ـ قرض">
+      </td>
+    </tr>
+
+    <!-- جهة القرض -->
+    <tr>
+      <td class="label-cell">: جهة القرض</td>
+      <td class="input-cell" colspan="3">
+        <input class="input-line" type="text" name="loan_source" placeholder="جـهـة الـ ـ ـ ـ ـ ـ ـ ـ ـ ـ ـ قرض">
+      </td>
+    </tr>
+
+    <!-- PRODUCT TABLE HEADER -->
+    <tr class="section-header">
+      <td colspan="4">: منتج / نوع المنتج</td>
+    </tr>
+
+    <!-- Product column headers -->
+    <tr class="yellow-head">
+      <td style="width:100px;">المنتج</td>
+      <td>ثوب / عباية / بنطلون / قميص / زي موحد</td>
+      <td>ملابس منزلية / ملابس قطنية / ملابس رياضية</td>
+      <td style="width:90px;">أخرى</td>
+    </tr>
+
+    <!-- رجالى -->
+    <tr class="yellow-row">
+      <td>رجالى</td>
+      <td><input class="yellow-input" type="text" name="men_uniform"></td>
+      <td><input class="yellow-input" type="text" name="men_casual"></td>
+      <td><input class="yellow-input" type="text" name="men_other"></td>
+    </tr>
+
+    <!-- نسائى -->
+    <tr class="yellow-row">
+      <td>نسائى</td>
+      <td><input class="yellow-input" type="text" name="women_uniform"></td>
+      <td><input class="yellow-input" type="text" name="women_casual"></td>
+      <td><input class="yellow-input" type="text" name="women_other"></td>
+    </tr>
+
+    <!-- اطفالى -->
+    <tr class="yellow-row">
+      <td>اطفالى</td>
+      <td><input class="yellow-input" type="text" name="kids_uniform"></td>
+      <td><input class="yellow-input" type="text" name="kids_casual"></td>
+      <td><input class="yellow-input" type="text" name="kids_other"></td>
+    </tr>
+
+    <!-- عدد الموظفين -->
+    <tr>
+      <td class="label-cell">: عدد الموظفين والعمال</td>
+      <td class="input-cell" colspan="3">
+        <input class="input-line" type="number" name="employees_count" min="0" style="max-width:140px;">
+      </td>
+    </tr>
+
+    <!-- ما هي تطلعاتك -->
+    <tr>
+      <td class="label-cell">: ما هي تطلعاتك</td>
+      <td class="input-cell" colspan="3">
+        <input class="input-line" type="text" name="aspirations">
+      </td>
+    </tr>
+
+    <!-- التحديات -->
+    <tr>
+      <td class="label-cell" style="vertical-align:top; padding-top:10px; line-height:1.6;">
+        : ما هو نوع التحديات التي<br>تواجه مشروعك
+      </td>
+      <td class="input-cell" colspan="3">
+        <div class="challenge-group" style="padding:4px 0;">
+          <label class="check-label"><input type="checkbox" name="challenge_admin"> الإدارة العامة والماليات</label>
+          <label class="check-label"><input type="checkbox" name="challenge_sales"> البيع والتسويق</label>
+          <label class="check-label"><input type="checkbox" name="challenge_production"> إدارة الإنتاج</label>
+        </div>
+      </td>
+    </tr>
+
+    <!-- التاريخ والمدة -->
+    <tr>
+      <td class="label-cell">: التاريخ المناسب لبداية</td>
+      <td class="input-cell">
+        <input class="input-line" type="date" name="start_date">
+      </td>
+      <td class="label-cell" style="text-align:center;">
+        <span class="red-note">المدة : من</span>
+      </td>
+      <td class="input-cell">
+        <input class="input-line" type="text" name="duration" placeholder="المدة">
+      </td>
+    </tr>
+
+  </table>
+
+</div>
+
+</body>
+</html>
